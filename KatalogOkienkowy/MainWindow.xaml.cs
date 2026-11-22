@@ -28,7 +28,9 @@ namespace KatalogOkienkowy
                 new Produkt("Masło", 4.0, "Nabiał", 8),
                 new Produkt("Ser żółty", 6.0, "Nabiał", 12)
             };
-            EtykietaLiczbaProduktow.Text = $"Produktów: {produkty.Count}";
+            EtykietaLiczbaProduktow.Text = $"{produkty.Count}";
+
+            EtykietaWartoscMagazyn.Text = $"{Produkt.ObliczWartoscMagazynu(produkty)} zł";
         }
     }
 }
