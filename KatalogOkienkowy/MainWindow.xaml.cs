@@ -16,11 +16,13 @@ namespace KatalogOkienkowy
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Produkt> produkty;
+
         public MainWindow()
         {
             InitializeComponent();
 
-            List<Produkt> produkty = new List<Produkt>
+            produkty = new List<Produkt>
             {
                 new Produkt("Mleko", 2.5, "Nabiał", 10),
                 new Produkt("Chleb", 3.0, "Pieczywo", 5),
@@ -28,9 +30,38 @@ namespace KatalogOkienkowy
                 new Produkt("Masło", 4.0, "Nabiał", 8),
                 new Produkt("Ser żółty", 6.0, "Nabiał", 12)
             };
-            EtykietaLiczbaProduktow.Text = $"{produkty.Count}";
+            OdswiezPodsumowanie();
+        }
 
+        // Pokazuje liczbę produktów i wartość magazynu
+        private void OdswiezPodsumowanie()
+        {
+            EtykietaLiczbaProduktow.Text = $"{produkty.Count}";
             EtykietaWartoscMagazyn.Text = $"{Produkt.ObliczWartoscMagazynu(produkty)} zł";
+        }
+
+        private void OdswiezClick(object sender, RoutedEventArgs e)
+        {
+            OdswiezPodsumowanie();
+        }
+
+        // Usuwa ostatni produkt z listy po potwierdzeniu
+        private void UsunClick(object sender, RoutedEventArgs e)
+        {
+            if (produkty.Count == 0)
+            {
+                MessageBox.Show("Lista produktów jest pusta.", "Usuwanie", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            Produkt ostatni = produkty[produkty.Count - 1];
+            MessageBoxResult odpowiedz = MessageBox.Show($"Usunąć produkt {ostatni.Nazwa}?", "Usuwanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (odpowiedz == MessageBoxResult.Yes)
+            {
+                produkty.Remove(ostatni);
+                OdswiezPodsumowanie();
+            }
         }
 
         private void ZamknijClick(object sender, RoutedEventArgs e)
