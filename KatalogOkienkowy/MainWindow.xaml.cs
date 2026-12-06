@@ -32,5 +32,21 @@ namespace KatalogOkienkowy
 
             EtykietaWartoscMagazyn.Text = $"{Produkt.ObliczWartoscMagazynu(produkty)} zł";
         }
+
+        private void ZamknijClick(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
+        // Pyta, czy na pewno zamknąć okno
+        private void OknoZamykane(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            MessageBoxResult odpowiedz = MessageBox.Show("Czy na pewno chcesz zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+            if (odpowiedz == MessageBoxResult.No)
+            {
+                e.Cancel = true;
+            }
+        }
     }
 }
